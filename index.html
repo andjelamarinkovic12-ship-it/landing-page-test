@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sunday Club</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&amp;display=swap">
+<style>
+body {
+  margin: 0;
+}
+
+a {
+  color: #12343B;
+}
+
+a:hover {
+  color: #2B6470;
+}
+
+a:focus-visible {
+  outline: 3px solid #12343B;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.page {
+  font-family: Jost, 'Century Gothic', sans-serif;
+  color: #12343B;
+  background: #F4F7F8;
+  font-size: 18px;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.masthead {
+  background: #D3E5E8;
+}
+
+.site-header {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 20px clamp(20px, 5vw, 72px);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 32px;
+}
+
+.wordmark {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 44px;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+
+.nav-link {
+  font-size: 17px;
+  line-height: 44px;
+  text-decoration: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 88px) clamp(20px, 5vw, 72px) 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.hero-title {
+  margin: 0;
+  max-width: 11em;
+  font-size: clamp(46px, 7.6vw, 108px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-lede {
+  margin: 0;
+  max-width: 24em;
+  text-wrap: pretty;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+}
+
+.button,
+.button:hover {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 14px 30px;
+  border-radius: 999px;
+  background: #12343B;
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+  text-decoration: none;
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: clamp(280px, 31vw, 560px);
+  margin-top: clamp(-190px, calc(40px - 14vw), 0px);
+}
+
+.section {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 128px) clamp(20px, 5vw, 72px);
+  box-sizing: border-box;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 60px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.steps {
+  list-style: none;
+  margin: clamp(36px, 4.5vw, 64px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 48px clamp(28px, 4vw, 56px);
+}
+
+.step-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.step-title {
+  margin: 24px 0 0;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.step-text {
+  margin: 10px 0 0;
+  max-width: 22em;
+  color: #3A575E;
+}
+
+.weekends {
+  background: #FFFFFF;
+}
+
+.weekend-grid {
+  margin-top: clamp(36px, 4.5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 64px clamp(28px, 4vw, 56px);
+}
+
+.weekend-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.weekend-title {
+  margin: 28px 0 0;
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.weekend-text {
+  margin: 10px 0 0;
+  max-width: 30em;
+  color: #3A575E;
+}
+
+.itinerary {
+  margin: 24px 0 0;
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  row-gap: 10px;
+}
+
+.itinerary-day {
+  font-weight: 500;
+}
+
+.itinerary-plan {
+  margin: 0;
+  text-wrap: pretty;
+  color: #3A575E;
+}
+
+.site-footer {
+  background: #12343B;
+  color: #FFFFFF;
+}
+
+.footer-inner {
+  max-width: 1296px;
+  margin: 0 auto;
+  padding: 48px clamp(20px, 5vw, 72px);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+
+.footer-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 16px;
+  color: #D3E5E8;
+}
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="masthead">
+      <header class="site-header">
+        <div class="wordmark">The Sunday Club</div>
+        <nav aria-label="Main" class="site-nav">
+          <a href="#how-it-works" class="nav-link">How it works</a>
+          <a href="#sample-weekends" class="nav-link">Sample weekends</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">A better weekend starts here</h1>
+          <p class="hero-lede">Two nights away, planned from Friday’s train to Sunday’s last coffee. All you do is pack a bag.</p>
+          <a href="#how-it-works" class="button">See how it works</a>
+        </div>
+        <svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true" class="hero-art">
+          <circle cx="880" cy="196" r="132" fill="#F2B33D"></circle>
+          <path d="M0 236 C120 190 210 176 330 206 C420 228 500 244 590 250 L0 250Z" fill="#8DB9BE"></path>
+          <path d="M1440 150 C1350 142 1290 176 1210 200 C1140 222 1080 240 1010 250 L1440 250Z" fill="#8DB9BE"></path>
+          <rect x="0" y="248" width="1440" height="192" fill="#4F8D98"></rect>
+          <g fill="#F2B33D"><rect x="776" y="262" width="208" height="7" rx="3.5"></rect><rect x="806" y="282" width="160" height="7" rx="3.5"></rect><rect x="790" y="302" width="126" height="7" rx="3.5"></rect><rect x="838" y="322" width="86" height="7" rx="3.5"></rect></g>
+          <g><path d="M664 214 L664 276 L620 276Z" fill="#FFFFFF"></path><path d="M670 226 L670 276 L700 276Z" fill="#F4F7F8"></path><path d="M612 282 L708 282 L694 298 L628 298Z" fill="#12343B"></path></g>
+          <path d="M0 300 C170 262 330 286 480 334 C600 372 730 408 880 440 L0 440Z" fill="#2B6470"></path>
+          <path d="M1440 268 C1300 268 1200 306 1090 346 C960 392 820 404 640 440 L1440 440Z" fill="#1D4C56"></path>
+          <path d="M0 388 C240 352 460 392 700 418 C940 444 1180 404 1440 372 L1440 440 L0 440Z" fill="#12343B"></path>
+          <g><rect x="1166" y="262" width="66" height="50" fill="#F4F7F8"></rect><path d="M1156 264 L1199 230 L1242 264Z" fill="#12343B"></path><rect x="1191" y="284" width="16" height="28" fill="#F2B33D"></rect></g>
+          <g fill="#12343B"><path d="M1262 304 L1278 236 L1294 304Z"></path><path d="M1290 300 L1304 248 L1318 300Z"></path><path d="M250 306 L264 244 L278 306Z"></path><path d="M276 312 L288 262 L300 312Z"></path></g>
+        </svg>
+      </section>
+    </div>
+
+    <main>
+      <section id="how-it-works" aria-labelledby="how-title" class="section">
+        <h2 id="how-title" class="section-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <svg viewBox="0 24 320 96" aria-hidden="true" class="step-art"><path d="M126 118 A34 34 0 0 1 194 118Z" fill="#F2B33D"></path><path d="M0 118 H320" stroke="#12343B" stroke-width="2"></path></svg>
+            <h3 class="step-title">1. Pick a weekend</h3>
+            <p class="step-text">Tell us when you’re free and whether you want sea, hills or a bit of both.</p>
+          </li>
+          <li>
+            <svg viewBox="0 24 320 96" aria-hidden="true" class="step-art"><path d="M133.5 118 A34 34 0 1 1 186.5 118Z" fill="#F2B33D"></path><path d="M0 118 H320" stroke="#12343B" stroke-width="2"></path></svg>
+            <h3 class="step-title">2. Get your plan</h3>
+            <p class="step-text">We send one simple plan with your train, your room and a table for Saturday night.</p>
+          </li>
+          <li>
+            <svg viewBox="0 24 320 96" aria-hidden="true" class="step-art"><circle cx="160" cy="60" r="34" fill="#F2B33D"></circle><path d="M0 118 H320" stroke="#12343B" stroke-width="2"></path></svg>
+            <h3 class="step-title">3. Leave on Friday</h3>
+            <p class="step-text">Pack a bag and go. You’ll be home on Sunday evening, properly rested.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section id="sample-weekends" aria-labelledby="weekends-title" class="weekends">
+        <div class="section">
+          <h2 id="weekends-title" class="section-title">Sample weekends</h2>
+          <div class="weekend-grid">
+
+            <article>
+              <svg viewBox="0 0 600 420" role="img" aria-label="Illustration of a row of harbour houses above the water, with a small sailing boat" class="weekend-art">
+                <rect width="600" height="420" fill="#D3E5E8"></rect>
+                <circle cx="470" cy="104" r="46" fill="#F2B33D"></circle>
+                <path d="M0 210 C120 150 220 158 330 196 C430 230 520 214 600 188 L600 300 L0 300Z" fill="#8DB9BE"></path>
+                <g><rect x="56" y="196" width="74" height="96" fill="#FFFFFF"></rect><path d="M50 198 L93 156 L136 198Z" fill="#12343B"></path><rect x="130" y="172" width="66" height="120" fill="#F2B33D"></rect><path d="M124 174 L163 134 L202 174Z" fill="#1D4C56"></path><rect x="196" y="206" width="84" height="86" fill="#2B6470"></rect><path d="M190 208 L238 166 L286 208Z" fill="#12343B"></path><rect x="280" y="184" width="66" height="108" fill="#FFFFFF"></rect><path d="M274 186 L313 146 L352 186Z" fill="#1D4C56"></path></g>
+                <g fill="#12343B"><rect x="72" y="214" width="14" height="20"></rect><rect x="100" y="214" width="14" height="20"></rect><rect x="86" y="260" width="16" height="32"></rect><rect x="144" y="192" width="14" height="20"></rect><rect x="168" y="192" width="14" height="20"></rect><rect x="156" y="260" width="16" height="32"></rect><rect x="294" y="204" width="14" height="20"></rect><rect x="318" y="204" width="14" height="20"></rect><rect x="306" y="260" width="16" height="32"></rect></g>
+                <g fill="#F4F7F8"><rect x="212" y="226" width="14" height="20"></rect><rect x="250" y="226" width="14" height="20"></rect><rect x="230" y="260" width="16" height="32"></rect></g>
+                <rect x="0" y="292" width="392" height="18" fill="#12343B"></rect>
+                <rect x="0" y="310" width="600" height="110" fill="#4F8D98"></rect><rect x="392" y="296" width="208" height="16" fill="#4F8D98"></rect>
+                <path d="M478 226 L478 322 L424 322Z" fill="#FFFFFF"></path><path d="M486 244 L486 322 L528 322Z" fill="#F4F7F8"></path><path d="M412 330 L540 330 L522 352 L432 352Z" fill="#12343B"></path>
+                <g fill="#D3E5E8"><rect x="60" y="346" width="96" height="5" rx="2.5"></rect><rect x="210" y="372" width="120" height="5" rx="2.5"></rect><rect x="446" y="382" width="84" height="5" rx="2.5"></rect></g>
+              </svg>
+              <h3 class="weekend-title">Port Alder</h3>
+              <p class="weekend-text">A small harbour town with a long sea wall and a very good bakery.</p>
+              <dl class="itinerary">
+                <dt class="itinerary-day">Friday</dt><dd class="itinerary-plan">Evening train, supper on the quay</dd>
+                <dt class="itinerary-day">Saturday</dt><dd class="itinerary-plan">Lighthouse walk and an afternoon sail</dd>
+                <dt class="itinerary-day">Sunday</dt><dd class="itinerary-plan">Warm rolls, a sea swim, home by six</dd>
+              </dl>
+            </article>
+
+            <article>
+              <svg viewBox="0 0 600 420" role="img" aria-label="Illustration of a lakeside cabin with a lit window beneath hills at dusk" class="weekend-art">
+                <rect width="600" height="420" fill="#1D4C56"></rect>
+                <circle cx="150" cy="96" r="34" fill="#F4F7F8"></circle>
+                <g fill="#D3E5E8"><circle cx="270" cy="62" r="2.5"></circle><circle cx="366" cy="78" r="2"></circle><circle cx="430" cy="54" r="2.5"></circle><circle cx="540" cy="92" r="2"></circle><circle cx="60" cy="54" r="2"></circle></g>
+                <path d="M0 250 L120 168 L196 214 L330 112 L450 206 L520 164 L600 216 L600 300 L0 300Z" fill="#4F8D98"></path>
+                <path d="M330 112 L292 141 L318 152 L336 142 L356 156 L372 145Z" fill="#F4F7F8"></path>
+                <path d="M0 268 C140 232 260 256 380 264 C470 270 540 254 600 242 L600 306 L0 306Z" fill="#2B6470"></path>
+                <rect x="0" y="304" width="600" height="116" fill="#8DB9BE"></rect>
+                <g fill="#12343B"><path d="M330 306 L352 206 L374 306Z"></path><path d="M364 306 L382 226 L400 306Z"></path><path d="M524 306 L546 196 L568 306Z"></path><path d="M556 306 L576 222 L596 306Z"></path><path d="M34 306 L52 226 L70 306Z"></path><path d="M62 306 L78 244 L94 306Z"></path><rect x="0" y="302" width="600" height="7"></rect></g>
+                <rect x="412" y="244" width="98" height="60" fill="#F4F7F8"></rect><path d="M400 248 L461 202 L522 248Z" fill="#12343B"></path><rect x="428" y="260" width="26" height="22" fill="#F2B33D"></rect><rect x="474" y="260" width="20" height="44" fill="#12343B"></rect>
+                <g fill="#F2B33D"><rect x="424" y="322" width="36" height="5" rx="2.5"></rect><rect x="430" y="338" width="24" height="5" rx="2.5"></rect></g>
+                <g fill="#D3E5E8"><rect x="96" y="336" width="110" height="5" rx="2.5"></rect><rect x="250" y="368" width="140" height="5" rx="2.5"></rect><rect x="60" y="390" width="70" height="5" rx="2.5"></rect></g>
+              </svg>
+              <h3 class="weekend-title">Vellmoor Lake</h3>
+              <p class="weekend-text">A cabin by the water, a wood stove and hills in every direction.</p>
+              <dl class="itinerary">
+                <dt class="itinerary-day">Friday</dt><dd class="itinerary-plan">Arrive by dusk, soup on the stove</dd>
+                <dt class="itinerary-day">Saturday</dt><dd class="itinerary-plan">Ridge path, picnic, dinner at the inn</dd>
+                <dt class="itinerary-day">Sunday</dt><dd class="itinerary-plan">Slow breakfast, rowing boat, train home</dd>
+              </dl>
+            </article>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-name">The Sunday Club</div>
+        <p class="footer-note">A fictional travel club. Every place here is made up.</p>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
